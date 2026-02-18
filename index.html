@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immune Me - Vaccination Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="section active">
+        <div class="login-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Medical professionals" class="hero-bg">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h2>Stay Protected, Stay Healthy</h2>
+                        <p>Track your vaccinations and never miss an important dose</p>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="stat-number">10M+</span>
+                                <span class="stat-label">Users Protected</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Vaccines Tracked</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Support Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="login-container">
+            <div class="login-content">
+                <!-- Logo and Header -->
+                <div class="login-header">
+                    <div class="logo-circle animated">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h1 class="gradient-text">ImmuneME</h1>
+                    <p>Your personal vaccination tracking companion</p>
+                    <span class="security-badge animated">Immunity starts here</span>
+                </div>
+
+                <!-- Login Form -->
+                <div class="login-card">
+                    <div class="card-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access your vaccination records and appointments</p>
+                    </div>
+                    
+                    <div class="card-content">
+                        <!-- Login Method Toggle -->
+                        <div class="login-toggle">
+                            <button class="toggle-btn active" data-method="email">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </button>
+                            <button class="toggle-btn" data-method="phone">
+                                <i class="fas fa-phone"></i>
+                                Phone
+                            </button>
+                        </div>
+
+                        <!-- Login Fields -->
+                        <form id="loginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="credential">Email Address</label>
+                                <input type="email" id="credential" placeholder="your@gmail.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="btn-primary full-width">Sign In</button>
+                        </form>
+
+                        <!-- Social Login -->
+                        <div class="social-login">
+                            <div class="separator">
+                                <span>Or continue with</span>
+                            </div>
+                            <div class="social-buttons">
+                                <button class="btn-outline social-btn">
+                                    <i class="fab fa-google"></i>
+                                    Google
+                                </button>
+                                <button class="btn-outline social-btn">
+                                    <i class="fab fa-apple"></i>
+                                    Apple
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Additional Options -->
+                        <div class="login-footer">
+                            <a href="#" class="link">Forgot your password?</a>
+                            <p>Don't have an account? <a href="#" class="link">Sign up</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Preview -->
+                <div class="features-preview">
+                    <p>✓ Track all vaccinations • ✓ Smart reminders • ✓ Find nearby clinics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="section">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="app-logo">
+                    <div class="logo-circle small">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ImmuneME</h1>
+                        <p>Vaccination Tracker</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <button class="nav-btn active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-btn" data-section="records">
+                        <i class="fas fa-file-text"></i>
+                        <span>Records</span>
+                    </button>
+                    <button class="nav-btn" data-section="hospitals">
+                        <i class="fas fa-hospital"></i>
+                        <span>Providers</span>
+                    </button>
+                    <button class="nav-btn" data-section="appointments">
+                        <i class="fas fa-calendar"></i>
+                        <span>Appointments</span>
+                    </button>
+                    <button class="nav-btn" data-section="alerts">
+                        <i class="fas fa-bell"></i>
+                        <span>Alerts</span>
+                    </button>
+                    <button class="nav-btn" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </button>
+                </nav>
+
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="hi">🇮🇳 हिंदी</option>
+                        <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <button class="btn-ghost">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="btn-ghost">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="btn-ghost" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <div class="mobile-nav-scroll">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </button>
+                <button class="nav-btn" data-section="records">
+                    <i class="fas fa-file-text"></i>
+                    Records
+                </button>
+                <button class="nav-btn" data-section="hospitals">
+                    <i class="fas fa-hospital"></i>
+                    Providers
+                </button>
+                <button class="nav-btn" data-section="appointments">
+                    <i class="fas fa-calendar"></i>
+                    Appointments
+                </button>
+                <button class="nav-btn" data-section="alerts">
+                    <i class="fas fa-bell"></i>
+                    Alerts
+                </button>
+                <button class="nav-btn" data-section="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboardContent" class="content-section active">
+                <div class="page-header">
+                    <div>
+                        <h1>Welcome back!!</h1>
+                        <p id="currentDate"></p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-outline">
+                            <i class="fas fa-bell"></i>
+                            Alerts (2)
+                        </button>
+                        <button id="bookAppointmentBtn" class="btn-primary">
+                            <i class="fas fa-calendar"></i>
+                            Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Vaccination Status</span>
+                            <i class="fas fa-shield-alt" style="color: #22c55e;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">85%</div>
+                            <p>Up to date</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Upcoming</span>
+                            <i class="fas fa-calendar" style="color: #3b82f6;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">3</div>
+                            <p>Vaccines scheduled</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Total Records</span>
+                            <i class="fas fa-file-text" style="color: #8b5cf6;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">24</div>
+                            <p>Vaccination records</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Health Score</span>
+                            <i class="fas fa-trending-up" style="color: #f59e0b;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">A+</div>
+                            <p>Excellent protection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tabs -->
+                <div class="tabs">
+                    <div class="tab-list">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="upcoming">Upcoming</button>
+                        <button class="tab-btn" data-tab="records">Records</button>
+                        <button class="tab-btn" data-tab="activity">Activity</button>
+                    </div>
+
+                    <!-- Overview Tab -->
+                    <div id="overviewTab" class="tab-content active">
+                        <div class="dashboard-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Vaccination Progress</h3>
+                                    <p>Your current immunization status</p>
+                                </div>
+                                <div class="card-content">
+                                    <div class="progress-item">
+                                        <div class="progress-info">
+                                            <span>COVID-19 Series</span>
+                                            <span class="badge badge-success">Complete</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-item">
+                                        <div class="progress-info">
+                                            <span>Routine Adult Vaccines</span>
+                                            <span class="badge badge-outline">90%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 90%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-item">
+                                        <div class="progress-info">
+                                            <span>Travel Vaccines</span>
+                                            <span class="badge badge-outline">60%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn-outline full-width">View All Records</button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Health Insights</h3>
+                                    <p>Personalized recommendations</p>
+                                </div>
+                                <div class="card-content">
+                                    <div class="insight-item success">
+                                        <i class="fas fa-check-circle"></i>
+                                        <div>
+                                            <h4>Great job!</h4>
+                                            <p>You're up to date with essential vaccines</p>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <div>
+                                            <h4>Flu season approaching</h4>
+                                            <p>Consider scheduling your annual flu shot</p>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item info">
+                                        <i class="fas fa-stethoscope"></i>
+                                        <div>
+                                            <h4>Health checkup due</h4>
+                                            <p>Schedule your annual physical</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Tab -->
+                    <div id="upcomingTab" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Upcoming Vaccinations</h3>
+                                <p>Stay on track with your vaccination schedule</p>
+                            </div>
+                            <div class="card-content">
+                                <div id="upcomingVaccinations"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Records Tab -->
+                    <div id="recordsTab" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Vaccination Records</h3>
+                                <p>Complete history of your immunizations</p>
+                            </div>
+                            <div class="card-content">
+                                <div class="empty-state">
+                                    <i class="fas fa-file-text"></i>
+                                    <h3>Digital Health Records</h3>
+                                    <p>Access your complete vaccination history, certificates, and medical records</p>
+                                    <button class="btn-primary">View All Records</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Tab -->
+                    <div id="activityTab" class="tab-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Recent Activity</h3>
+                                <p>Your latest vaccination and health activities</p>
+                            </div>
+                            <div class="card-content">
+                                <div id="recentActivity"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vaccination Records -->
+            <div id="recordsContent" class="content-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Vaccination Records</h1>
+                        <p>Complete history of your immunizations and certificates</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-outline">
+                            <i class="fas fa-share"></i>
+                            Share Records
+                        </button>
+                        <button class="btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search vaccines, locations, or providers...">
+                    </div>
+                    <button class="btn-outline">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+
+                <!-- Records List -->
+                <div id="vaccinationRecordsList" class="records-list"></div>
+            </div>
+
+            <!-- Hospital Directory -->
+            <div id="hospitalsContent" class="content-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Hospital & Clinic Directory</h1>
+                        <p>Find vaccination services near you</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Use My Location
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search and Categories -->
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search hospitals, clinics, or services...">
+                    </div>
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">
+                        <i class="fas fa-building"></i>
+                        All Locations
+                    </button>
+                    <button class="filter-btn" data-category="hospital">
+                        <i class="fas fa-hospital"></i>
+                        Hospitals
+                    </button>
+                    <button class="filter-btn" data-category="clinic">
+                        <i class="fas fa-clinic-medical"></i>
+                        Clinics
+                    </button>
+                </div>
+
+                <!-- Hospital List -->
+                <div id="hospitalsList" class="hospitals-list"></div>
+            </div>
+
+            <!-- Appointments -->
+            <div id="appointmentsContent" class="content-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Book Vaccination Appointment</h1>
+                        <p>Schedule your vaccination with trusted healthcare providers</p>
+                    </div>
+                    <div class="appointment-steps">
+                        <span>Step <span id="currentStep">1</span> of 3</span>
+                        <div class="step-indicators">
+                            <div class="step-dot active"></div>
+                            <div class="step-dot"></div>
+                            <div class="step-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Booking Flow -->
+                <div class="appointment-booking">
+                    <div class="booking-main">
+                        <div id="appointmentSteps"></div>
+                    </div>
+
+                    <div class="booking-sidebar">
+                        <!-- Upcoming Appointments -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Upcoming Appointments</h3>
+                            </div>
+                            <div class="card-content" id="upcomingAppointmentsList"></div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Quick Actions</h3>
+                            </div>
+                            <div class="card-content">
+                                <button class="btn-outline full-width">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Find Nearby Providers
+                                </button>
+                                <button class="btn-outline full-width">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Check Vaccine Requirements
+                                </button>
+                                <button class="btn-outline full-width">
+                                    <i class="fas fa-user"></i>
+                                    Update Health Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alertsContent" class="content-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Vaccination Alerts</h1>
+                        <p>Stay informed about your vaccination schedule and health updates</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-outline">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </button>
+                        <button class="btn-primary">
+                            <i class="fas fa-check"></i>
+                            Mark All Read
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alert Summary -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Active Alerts</span>
+                            <i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">4</div>
+                            <p>Require attention</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Due This Month</span>
+                            <i class="fas fa-calendar" style="color: #3b82f6;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">2</div>
+                            <p>Vaccinations scheduled</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Health Score</span>
+                            <i class="fas fa-trending-up" style="color: #22c55e;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">85%</div>
+                            <p>Protection level</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Notifications</span>
+                            <i class="fas fa-bell" style="color: #8b5cf6;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">12</div>
+                            <p>This week</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Alerts -->
+                <div id="activeAlerts" class="alerts-list"></div>
+            </div>
+
+            <!-- Reports -->
+            <div id="reportsContent" class="content-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Report Generation</h1>
+                        <p>Generate comprehensive health and vaccination reports</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-outline">
+                            <i class="fas fa-eye"></i>
+                            Preview
+                        </button>
+                        <button class="btn-primary">
+                            <i class="fas fa-download"></i>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <!-- Report Configuration -->
+                    <div class="report-config">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Report Configuration</h3>
+                                <p>Customize your report settings</p>
+                            </div>
+                            <div class="card-content">
+                                <div class="form-group">
+                                    <label>Report Type</label>
+                                    <select id="reportType">
+                                        <option value="vaccination-summary">Vaccination Summary</option>
+                                        <option value="immunization-certificate">Immunization Certificate</option>
+                                        <option value="health-analytics">Health Analytics</option>
+                                        <option value="travel-health">Travel Health</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Date Range</label>
+                                    <select id="dateRange">
+                                        <option value="last-month">Last Month</option>
+                                        <option value="last-3-months">Last 3 Months</option>
+                                        <option value="last-6-months">Last 6 Months</option>
+                                        <option value="last-year">Last Year</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Output Format</label>
+                                    <select id="outputFormat">
+                                        <option value="pdf">PDF Document</option>
+                                        <option value="excel">Excel Spreadsheet</option>
+                                        <option value="json">JSON Data</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Preview -->
+                    <div class="report-preview">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Report Preview</h3>
+                                <p>Live preview of your selected report</p>
+                            </div>
+                            <div class="card-content">
+                                <div id="reportPreview" class="report-preview-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Charts -->
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Vaccination Timeline</h3>
+                            <p>Your vaccination activity over time</p>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="vaccinationChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Coverage Analysis</h3>
+                            <p>Current immunization status</p>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="coverageChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>ImmuneME</span>
+                        </div>
+                        <p>Your trusted companion for vaccination tracking and health management.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Features</h3>
+                        <ul>
+                            <li>Vaccination Tracking</li>
+                            <li>Smart Reminders</li>
+                            <li>Provider Directory</li>
+                            <li>Health Reports</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <ul>
+                            <li>Help Center</li>
+                            <li>Contact Us</li>
+                            <li>Privacy Policy</li>
+                            <li>Terms of Service</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Security</h3>
+                        <ul>
+                            <li>HIPAA Compliant</li>
+                            <li>End-to-End Encryption</li>
+                            <li>Secure Data Storage</li>
+                            <li>Regular Security Audits</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Immune Me. All rights reserved. | Secure • Private • Trusted</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Inline error logger to display runtime errors on the page for debugging -->
+    <script>
+        (function () {
+            const logger = document.createElement('div');
+            logger.id = 'jsErrorLogger';
+            logger.style.position = 'fixed';
+            logger.style.right = '12px';
+            logger.style.bottom = '12px';
+            logger.style.maxWidth = '420px';
+            logger.style.maxHeight = '40vh';
+            logger.style.overflow = 'auto';
+            logger.style.background = 'rgba(0,0,0,0.8)';
+            logger.style.color = 'white';
+            logger.style.padding = '10px';
+            logger.style.fontSize = '12px';
+            logger.style.borderRadius = '8px';
+            logger.style.zIndex = 9999;
+            logger.style.display = 'none';
+            document.body.appendChild(logger);
+
+            function showMessage(msg) {
+                logger.style.display = 'block';
+                const p = document.createElement('div');
+                p.textContent = msg;
+                p.style.marginBottom = '6px';
+                logger.appendChild(p);
+            }
+
+            window.addEventListener('error', function (ev) {
+                showMessage('Error: ' + (ev && ev.message ? ev.message : ev));
+            });
+
+            window.addEventListener('unhandledrejection', function (ev) {
+                showMessage('Unhandled promise rejection: ' + (ev && ev.reason ? ev.reason : ev));
+            });
+
+            const origConsoleError = console.error;
+            console.error = function () {
+                try { showMessage('Console.error: ' + Array.from(arguments).join(' ')); } catch (e) {}
+                origConsoleError.apply(console, arguments);
+            };
+        })();
+    </script>
+    <script src="script.js"></script>
+
+    <!-- VaxBot Chat Widget -->
+    <style>
+    #vaxbot-widget {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      width: 320px;
+      max-width: 90vw;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      border: 1px solid #e5e7eb;
+      z-index: 9998;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #vaxbot-header {
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #vaxbot-header span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #vaxbot-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.2em;
+      cursor: pointer;
+    }
+    #vaxbot-messages {
+      padding: 16px;
+      height: 220px;
+      overflow-y: auto;
+      font-size: 0.95em;
+      background: #f9fafb;
+    }
+    .vaxbot-msg {
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .vaxbot-msg.user { align-items: flex-end; }
+    .vaxbot-msg.bot { align-items: flex-start; }
+    .vaxbot-msg .bubble {
+      padding: 8px 12px;
+      border-radius: 16px;
+      max-width: 80%;
+      word-break: break-word;
+    }
+    .vaxbot-msg.user .bubble {
+      background: #2563eb;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .vaxbot-msg.bot .bubble {
+      background: #e0e7ff;
+      color: #1e293b;
+      border-bottom-left-radius: 4px;
+    }
+    #vaxbot-input-row {
+      display: flex;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+    }
+    #vaxbot-input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 0;
+      outline: none;
+      background: #fff;
+    }
+    #vaxbot-send {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    #vaxbot-launch, #vaxbot-whatsapp {
+      position: fixed;
+      right: 24px;
+      z-index: 9999;
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 2em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #vaxbot-launch { bottom: 24px; }
+    #vaxbot-whatsapp { bottom: 160px; background: #25d366; }
+    #vaxbot-whatsapp i { color: #fff; }
+    </style>
+    <div id="vaxbot-widget">
+      <div id="vaxbot-header">
+        <span><i class="fas fa-robot"></i> VaxBot</span>
+        <button id="vaxbot-close" title="Close">&times;</button>
+      </div>
+      <div id="vaxbot-messages">
+        <div class="vaxbot-msg bot"><div class="bubble">Hi! I'm VaxBot. How can I help you with your vaccinations today?</div></div>
+      </div>
+      <div id="vaxbot-input-row">
+        <input id="vaxbot-input" type="text" placeholder="Type your message..." autocomplete="off" />
+        <button id="vaxbot-send"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button id="vaxbot-launch" title="Chat with VaxBot"><i class="fas fa-robot"></i></button>
+    <!-- WhatsApp Button (replace the number with your WhatsApp) -->
+    <a href="https://wa.me/+91 8310896619" target="_blank" id="vaxbot-whatsapp" title="Chat on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <script>
+    (function() {
+      const widget = document.getElementById('vaxbot-widget');
+      const launch = document.getElementById('vaxbot-launch');
+      const close = document.getElementById('vaxbot-close');
+      const input = document.getElementById('vaxbot-input');
+      const send = document.getElementById('vaxbot-send');
+      const messages = document.getElementById('vaxbot-messages');
+      launch.onclick = () => { widget.style.display = 'flex'; launch.style.display = 'none'; };
+      close.onclick = () => { widget.style.display = 'none'; launch.style.display = 'flex'; };
+      function addMsg(text, sender) {
+        const msg = document.createElement('div');
+        msg.className = 'vaxbot-msg ' + sender;
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = text;
+        msg.appendChild(bubble);
+        messages.appendChild(msg);
+        messages.scrollTop = messages.scrollHeight;
+      }
+      function botReply(userText) {
+        // Simple demo logic, replace with real AI or backend integration
+        let reply = "I'm here to help! For appointment booking, type 'book'. For vaccine information, type the vaccine name (e.g., 'covid', 'flu') or 'vaccines' for all. For hospital info, type a hospital name. For records, type 'records'. For WhatsApp support, click the green button.";
+        const lowerText = userText.toLowerCase();
+
+        if (/book|appointment/i.test(lowerText)) {
+          reply = "To book an appointment: 1. Login into your account. 2. Navigate to the 'Appointments' section. 3. Select your preferred vaccine type. 4. Choose a healthcare provider. 5. Pick an available date and time. 6. Fill in personal information and confirm your booking. You'll receive a confirmation message and can add it to your calendar.";
+        } else if (/records?/i.test(lowerText)) {
+          reply = "You can view your vaccination records in the Records section. It includes complete history, certificates, and QR codes. Need help finding something specific?";
+        } else if (/hello|hi|hey/i.test(lowerText)) {
+          reply = "Hello! How can I assist you today?";
+        } else if (/thanks|thank you/i.test(lowerText)) {
+          reply = "You're welcome! Stay healthy!";
+        } else if (/vaccines|all vaccines/i.test(lowerText)) {
+          const vaccineList = mockData.vaccines.map(v => v.name).join(", ");
+          reply = `Here are all available vaccines: ${vaccineList}. Type a specific vaccine name for details (e.g., 'covid', 'flu').`;
+        } else if (/hospitals?|clinics?/i.test(lowerText)) {
+          const hospitalList = mockData.hospitals.map(h => h.name).join(", ");
+          reply = `Here are our healthcare providers: ${hospitalList}. Type a specific hospital name for details.`;
+        } else {
+          // Check for vaccine information
+          const vaccine = mockData.vaccines.find(v => v.name.toLowerCase().includes(lowerText) || v.id === lowerText);
+          if (vaccine) {
+            reply = `Here's information about ${vaccine.name}:\n\nDescription: ${vaccine.description}\n\nPrice: ${vaccine.price}\nDuration: ${vaccine.duration}\n\nRequirements: ${vaccine.requirements.join(", ")}\n\nTo book this vaccine, type 'book' for appointment steps.`;
+          } else {
+            // Check for hospital information
+            const hospital = mockData.hospitals.find(h => h.name.toLowerCase().includes(lowerText));
+            if (hospital) {
+              reply = `Here's information about ${hospital.name}:\n\nType: ${hospital.type}\nAddress: ${hospital.address}\nPhone: ${hospital.phone}\nRating: ${hospital.rating}/5\nDistance: ${hospital.distance}\n\nHours: ${hospital.hours}\nAppointments: ${hospital.appointments}\n\nFeatures: ${hospital.features.join(", ")}\nAvailable Vaccines: ${hospital.vaccines.slice(0, 3).join(", ")}${hospital.vaccines.length > 3 ? '...' : ''}`;
+            } else {
+              reply = "I'm sorry, I didn't understand that. Try asking about vaccines, hospitals, booking appointments, or records.";
+            }
+          }
+        }
+        setTimeout(() => addMsg(reply, 'bot'), 600);
+      }
+      send.onclick = () => {
+        const val = input.value.trim();
+        if (!val) return;
+        addMsg(val, 'user');
+        input.value = '';
+        botReply(val);
+      };
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') send.onclick();
+      });
+    })();
+    </script>
+    <!-- End VaxBot Widget -->
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Vaccination Certificate QR Code</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-container">
+                    <div id="qrCode"></div>
+                    <div class="qr-info">
+                        <h4>Scan to Verify</h4>
+                        <p>Scan this QR code to access the complete vaccination record details.</p>
+                        <div class="qr-details">
+                            <p><strong>Vaccine:</strong> <span id="qrVaccine"></span></p>
+                            <p><strong>Date:</strong> <span id="qrDate"></span></p>
+                            <p><strong>Provider:</strong> <span id="qrProvider"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-outline" id="downloadQrBtn">
+                        <i class="fas fa-download"></i>
+                        Download QR Code
+                    </button>
+                    <button class="btn-primary" id="printQrBtn">
+                        <i class="fas fa-print"></i>
+                        Print Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Styles -->
+    <style>
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-content {
+        background: white;
+        border-radius: 0.75rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .modal-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #6b7280;
+    }
+    .modal-body {
+        padding: 1.5rem;
+    }
+    .qr-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    #qrCode {
+        padding: 1rem;
+        background: white;
+        border-radius: 0.5rem;
+        border: 2px solid #e5e7eb;
+    }
+    .qr-info {
+        text-align: center;
+    }
+    .qr-info h4 {
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+    .qr-info p {
+        color: #6b7280;
+        margin-bottom: 1rem;
+    }
+    .qr-details {
+        background: #f9fafb;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        text-align: left;
+    }
+    .qr-details p {
+        margin: 0.25rem 0;
+        font-size: 0.875rem;
+    }
+    .modal-actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+    </style>
+</body>
+</html>
